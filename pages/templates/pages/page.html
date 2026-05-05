@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ page_title }}</title>
+</head>
+<body>
+
+    <h1>{{ heading }}</h1>
+
+    <p>{{ content }}</p>
+
+    {% if is_home %}
+        <h2>Сторінки сайту</h2>
+
+        <ul>
+            {% for page in pages %}
+                <li>
+                    <a href="{% url page.url_name %}">
+                        {{ page.title }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <a href="{% url 'home' %}">Повернутися на головну</a>
+    {% endif %}
+
+</body>
+</html>
